@@ -1,0 +1,393 @@
+/* 폰트 및 변수 설정 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Pretendard:wght@300;400;600&display=swap');
+
+:root {
+    --primary: #5c141c;      /* 깊은 버건디 */
+    --accent: #b2945b;       /* 클래식 골드 */
+    --bg-color: #fcfaf7;     /* 빈티지 종이 색상 */
+    --card-bg: #ffffff;
+    --text-main: #2d2d2d;
+    --text-muted: #868686;
+    --border-color: #e8e2d9;
+}
+
+/* 기본 스타일 */
+body {
+    font-family: 'Pretendard', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    line-height: 1.6;
+}
+
+#app {
+    width: 100%;
+    max-width: 550px;
+}
+
+.hidden { display: none !important; }
+
+/* 헤더 & 제목 */
+header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+/* 검색바 & 필터 */
+.search-bar {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    padding: 5px 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.search-bar input {
+    border: none;
+    flex: 1;
+    padding: 12px;
+    outline: none;
+    font-size: 15px;
+    background: transparent;
+}
+
+.search-bar button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--accent);
+}
+
+.filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filter-row select {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: white;
+    font-size: 13px;
+    color: var(--text-main);
+    outline: none;
+    cursor: pointer;
+}
+
+/* 메인 리스트 카드 */
+.tasting-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    display: flex;
+    padding: 0;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.tasting-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.07);
+}
+
+.tasting-card img {
+    width: 100px;
+    height: 130px;
+    object-fit: cover;
+    border-right: 1px solid #f5f5f5;
+}
+
+.card-info {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-info h3 {
+    margin: 0 0 6px 0;
+    font-size: 17px;
+    font-family: 'Noto Serif KR', serif;
+    color: var(--primary);
+}
+
+.card-info p {
+    margin: 2px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.card-actions {
+    padding-right: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.card-actions span {
+    font-size: 20px;
+    color: #d1d1d1;
+    transition: 0.2s;
+}
+
+.card-actions .edit-icon:hover { color: var(--accent); }
+.card-actions .del-icon:hover { color: #e57373; }
+
+/* 모달 디자인 */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 460px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-top: 8px solid var(--primary);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+.step h2 {
+    font-family: 'Noto Serif KR', serif;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.step input, .step select, .step textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background: #fdfdfd;
+}
+
+/* 슬라이더 스타일 */
+.slider-group label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+}
+
+input[type=range] {
+    height: 6px;
+    -webkit-appearance: none;
+    background: #eee;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+/* 아로마 칩 */
+.aroma-group { margin-bottom: 25px; }
+.aroma-group h4 {
+    margin: 10px 0;
+    font-size: 14px;
+    color: var(--accent);
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 5px;
+}
+
+.aroma-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+    padding: 6px 14px;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    font-size: 12px;
+    background: white;
+    color: #666;
+    transition: 0.2s;
+}
+
+.chip.selected {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* 별점 UI */
+.rating-area { 
+    margin: 30px 0; 
+    text-align: center; 
+    user-select: none; /* 드래그 방지 */
+}
+
+.star-rating { 
+    position: relative; 
+    display: inline-block; 
+    font-size: 48px; 
+    letter-spacing: 4px; 
+    cursor: pointer;
+    line-height: 1;
+}
+
+.star-base { 
+    color: #eee; 
+}
+
+.star-active { 
+    color: #fbc02d; 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    overflow: hidden; 
+    width: 100%; /* JS에서 조절됨 */
+    pointer-events: none; /* ★ 중요: 별점이 마우스 클릭을 방해하지 않도록 설정 */
+    white-space: nowrap;
+}
+
+.score-display { 
+    font-weight: bold; 
+    font-size: 20px; 
+    margin-top: 15px; 
+    color: var(--primary); 
+}
+
+/* 기록 완료 버튼 전용 (Step 5 하단) */
+
+/* 5단계 하단 버튼 레이아웃 수정 */
+#step5 .nav-btns { 
+    display: flex; 
+    gap: 12px; 
+    margin-top: 25px; 
+    align-items: stretch; /* 두 버튼의 높이를 강제로 통일 */
+}
+
+/* 5단계 내의 모든 버튼 공통 설정 */
+#step5 .nav-btns button {
+    flex: 1;            /* 가로 너비를 1:1로 똑같이 나눠 가짐 */
+    height: 54px;       /* 세로 높이를 고정하여 이전 버튼과 완료 버튼 크기 통일 */
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;          /* 불필요한 마진 제거 */
+    box-sizing: border-box;
+}
+
+/* '이전' 버튼 스타일 (흰색 배경) */
+#step5 .nav-btns button:not(.primary-btn) {
+    background-color: white;
+    color: #666;
+    border: 1px solid #ddd;
+}
+
+/* '기록 완료' 버튼 스타일 (버건디 배경) */
+#step5 .nav-btns .primary-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    width: auto;       /* 기존에 width: 100%가 걸려있다면 해제 */
+    box-shadow: 0 4px 12px rgba(92, 20, 28, 0.2);
+}
+
+/* 호버 효과 */
+#step5 .nav-btns .primary-btn:hover {
+    background-color: #7a1b25;
+}
+
+#step5 .nav-btns button:active {
+    transform: scale(0.98);
+}
+
+
+#step5 .primary-btn {
+    margin-top: 20px;
+    background: var(--primary);
+    box-shadow: 0 4px 15px rgba(92, 20, 28, 0.3);
+}
+
+/* 텍스트 영역 보정 */
+#finalNote {
+    height: 120px;
+    resize: none;
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    font-family: inherit;
+}
+
+
+/* 버튼 스타일 */
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(92, 20, 28, 0.2);
+}
+
+.primary-btn:hover { background: #7a1b25; transform: translateY(-2px); }
+
+
+.nav-btns { display: flex; gap: 12px; margin-top: 25px; }
+.nav-btns button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-btns .next-btn { background: #333; color: white; border: none; }
+
+/* 상세 페이지 */
+.detail-content h2 { font-family: 'Noto Serif KR', serif; color: var(--primary); text-align: left; }
+.detail-img { width: 100%; height: 260px; object-fit: contain; background: #f9f9f9; border-radius: 15px; margin-bottom: 20px; border: 1px solid #eee; }
+.detail-label { display: block; font-weight: bold; color: var(--accent); margin-top: 15px; font-size: 13px; text-transform: uppercase; }

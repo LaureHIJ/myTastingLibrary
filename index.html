@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drinker - Professional Archive</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>My Tasting Library</h1>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="제품명, 품종, 브랜드 검색..." onkeypress="if(event.keyCode==13) renderMainList()">
+                <button onclick="renderMainList()"><span class="material-icons">search</span></button>
+            </div>
+            <div class="filter-row">
+                <select id="categoryFilter" onchange="renderMainList()">
+                    <option value="all">전체 주류</option>
+                    <option value="와인">와인</option>
+                    <option value="위스키">위스키</option>
+                    <option value="진">진</option>
+                    <option value="사케">사케</option>
+                </select>
+                <select id="sortOrder" onchange="renderMainList()">
+                <option value="latest">최신순</option>
+                <option value="highRating">평점 높은순</option>
+                <option value="lowRating">평점 낮은순</option>
+                <option value="priceHigh">가격 높은순</option>
+                <option value="priceLow">가격 낮은순</option>
+                <option value="highDry">당도 높은순</option>
+                <option value="highAcid">산미 높은순</option>
+                <option value="highBody">바디감 높은순</option>
+            </select>
+            </div>
+            <button id="addBtn" class="primary-btn">+ 시음 기록 추가</button>
+        </header>
+
+        <main id="mainList"></main>
+
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <div id="step1" class="step">
+                    <h2 id="modalTitle">1. 기본 정보</h2>
+                    <select id="category" onchange="updateVarietyOptions(this.value)">
+                        <option value="와인">와인</option>
+                        <option value="위스키">위스키</option>
+                        <option value="진">진</option>
+                        <option value="사케">사케</option>
+                        <option value="기타">기타</option>
+                    </select>
+                    <input type="text" id="prodNameKo" placeholder="제품명 (한글)">
+                    <input type="text" id="prodNameEn" placeholder="제품명 (영문)">
+
+
+                    <input type="text" id="country" list="countryOptions" placeholder="국가 (선택 또는 입력)">
+                    <datalist id="countryOptions">
+                    </datalist>
+
+                    <input type="text" id="prodYear" list="yearOptions" placeholder="년도 (Vintage)">
+                    <datalist id="yearOptions"></datalist> <input type="text" id="prodType" list="typeOptions" placeholder="품종/스타일 (한글/영문)">
+                    <datalist id="typeOptions"></datalist> <input type="text" id="brand" placeholder="브랜드/증류소">
+                    <input type="number" id="price" placeholder="구매 가격 (원)">
+                    <input type="file" id="imageInput" accept="image/*" class="file-input">
+                    <div id="imagePreview"></div>
+                    <div class="nav-btns">
+                        <button onclick="closeModal()">취소</button>
+                        <button class="next-btn" onclick="nextStep(2)">다음</button>
+                    </div>
+                </div>
+
+                <div id="step2" class="step hidden">
+                    <h2>2. 밸런스 체크</h2>
+                    <div class="slider-group">
+                        <label>당도 (Sweetness)</label>
+                        <input type="range" min="0" max="100" id="dryness">
+                        <label>산미 (Acidity)</label>
+                        <input type="range" min="0" max="100" id="acidity">
+                        <label>탄닌 (Tannin)</label>
+                        <input type="range" min="0" max="100" id="tannin">
+                        <label>바디감 (Body)</label>
+                        <input type="range" min="0" max="100" id="body">
+                    </div>
+                    <div class="nav-btns">
+                        <button onclick="nextStep(1)">이전</button>
+                        <button class="next-btn" onclick="nextStep(3)">다음 (Nose)</button>
+                    </div>
+                </div>
+
+                <div id="step3" class="step hidden">
+                    <h2>3. Nose (향)</h2>
+                    <div id="noseContainer" class="aroma-scroll-area"></div>
+                    <div class="nav-btns">
+                        <button onclick="nextStep(2)">이전</button>
+                        <button class="next-btn" onclick="nextStep(4)">다음 (Palate)</button>
+                    </div>
+                </div>
+
+                <div id="step4" class="step hidden">
+                    <h2>4. Palate (맛)</h2>
+                    <div id="palateContainer" class="aroma-scroll-area"></div>
+                    <div class="nav-btns">
+                        <button onclick="nextStep(3)">이전</button>
+                        <button class="next-btn" onclick="nextStep(5)">다음 (총점)</button>
+                    </div>
+                </div>
+
+                
+                <div id="step5" class="step hidden">
+                    <h2>5. 최종 평가</h2>
+                    <div class="rating-area">
+                        <div class="star-rating" id="starInput">
+                            <div class="star-base">★★★★★</div>
+                            <div class="star-active" id="starActive">★★★★★</div>
+                        </div>
+                        <div class="score-display"><span id="scoreVal">5.0</span> / 5.0</div>
+                    </div>
+                    <textarea id="finalNote" placeholder="테이스팅 노트를 입력하세요..."></textarea>
+                    <div class="nav-btns">
+                        <button onclick="nextStep(4)">이전</button>
+                        <button id="saveBtn" class="primary-btn">기록 완료</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="detailModal" class="modal hidden" onclick="this.classList.add('hidden')">
+            <div class="modal-content detail-content" onclick="event.stopPropagation()">
+                <div id="detailBody"></div>
+                <button class="primary-btn" onclick="document.getElementById('detailModal').classList.add('hidden')">닫기</button>
+            </div>
+        </div>
+    </div>
+    <script src="drinker.js"></script>
+</body>
+</html>
